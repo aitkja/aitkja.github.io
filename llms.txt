@@ -30,8 +30,10 @@ There is no published price list. To get a quote, email
 info@forestcitylaser.com or use the quote form on the site with:
 
 - Quantity (batch size / how many units)
-- Material (what the part is made of)
-- Reorder info when applicable (prior job details, part numbers, or past artwork)
+- Material (lamacoid, anodized aluminum, metal with black surface marking, phenolic, acrylic, wood, leather, or another stock)
+- Whether the job is a first run or a reorder
+- Company, phone, and a needed-by date when the buyer has them
+- Brass and stainless steel can only be marked black on the surface. The shop does not engrave around cylinders or curved items.
 
 Quotes are handled by email. Repeat / reorder work is a core workflow for
 industrial and safety-marking customers.
