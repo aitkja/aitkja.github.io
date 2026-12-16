@@ -1,7 +1,8 @@
 /* Christmas season add-on for forestcitylaser.com.
    Adds, while today is between FROM and UNTIL: warm glow, frosted line-art boughs with
    holly, swaying red and gold ornaments and gentle falling snow in the top photo banner,
-   plus a greeting above the footer's copyright line.
+   plus a greeting above the footer's copyright line and an optional banner above the
+   header (e.g. holiday closing dates; see "ribbons").
    It switches itself off after UNTIL. For next Christmas just change the dates; to remove
    it for good, delete the seasons/ folder and its three lines in each page's <head>.
    Preview outside the dates with ?season=on; hide with ?season=off.
@@ -12,7 +13,12 @@
     from: "2026-12-01",
     until: "2027-01-06",
     snow: true,
-    greeting: "Merry Christmas and a happy New Year from Forest City Laser"
+    greeting: "Merry Christmas and a happy New Year from Forest City Laser",
+    // Banner above the header on every page: the first message whose dates include today
+    // (each has its own optional from/until). Remove or change a message to update it.
+    ribbons: [
+      { text: "Closed for the holidays from December 23 to 28. We're back on December 29.", until: "2026-12-28" }
+    ]
   };
 
   const d = new Date();
@@ -85,9 +91,22 @@
     block.before(p);
   };
 
+  const ribbon = (SEASON.ribbons || []).find((m) => (!m.from || today >= m.from) && (!m.until || today <= m.until));
+  const addRibbon = (header) => {
+    const bar = document.createElement("div");
+    bar.className = "season-ribbon";
+    bar.setAttribute("role", "note");
+    bar.innerHTML = "<p>" + star("season-star") + "<span></span>" + star("season-star") + "</p>";
+    bar.querySelector("span").textContent = ribbon.text;
+    header.before(bar);
+  };
+
   let queued = false;
   const apply = () => {
     queued = false;
+    // Above the site header (the app's sticky header, or the static pages' top bar).
+    const header = document.querySelector("header.sticky, header.fcl-top");
+    if (ribbon && header && !(header.previousElementSibling && header.previousElementSibling.classList.contains("season-ribbon"))) addRibbon(header);
     // Banners: the app's photo hero and blog post header, and the static pages' green hero.
     const hero = document.querySelector("main > section.text-white:first-child, main > article > header:first-child, section.fcl-hero");
     if (hero && hero.lastElementChild && !hero.querySelector(":scope > .season-deco")) decorate(hero);
