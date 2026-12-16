@@ -1,6 +1,13 @@
 /* Christmas season add-on. Linked in every page, but it only styles elements that
    seasons/christmas.js creates while the season is in date. */
 
+/* Banner above the header (holiday hours etc.) */
+.season-ribbon { position: relative; z-index: 51; background: linear-gradient(90deg, #14532d, #166534 50%, #14532d); color: #f8fafc;
+  border-bottom: 2px solid #b91c1c; }
+.season-ribbon p { margin: 0 auto; max-width: 1200px; padding: 9px 20px; display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: .92rem; font-weight: 600; letter-spacing: .01em; text-align: center; line-height: 1.45; }
+.season-ribbon .season-star { flex: none; width: 12px; height: 12px; fill: #fca5a5; }
+
 /* Banner decorations (christmas.js sets the layer just behind the banner text) */
 .season-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 
@@ -68,4 +75,5 @@
   .season-snow i:nth-child(n+31) { display: none; }
   .season-glow { opacity: .45; }
   .season-greeting { padding: 0 12px; font-size: .95rem; }
+  .season-ribbon p { padding: 8px 14px; font-size: .84rem; gap: 8px; }
 }
