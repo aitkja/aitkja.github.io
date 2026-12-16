@@ -17,7 +17,7 @@
     // Banner above the header on every page: the first message whose dates include today
     // (each has its own optional from/until). Remove or change a message to update it.
     ribbons: [
-      { text: "Closed for the holidays from December 23 to 28. We're back on December 29.", until: "2026-12-28" }
+      { text: "Closed for the holidays from December 23 to January 1.", until: "2027-01-01" }
     ]
   };
 
